@@ -76,6 +76,45 @@ class Person
         return $"Имя: {name}, Фамилия: {secondName}";
     }
 
+    public override int GetHashCode()
+    {
+        return HashCode.Combine(FirstName, LastName);
+    }
+
+    public override bool Equals(object obj)
+    {
+        if (obj is null || obg.GetType() != GetType())
+            return false;
+        Person p = (Person)obj;
+        return name == p.name && secondName == p.secondName;
+    }
+
+    public static bool operator ==(Person? left, Person? right)
+    {
+        if (ReferenceEquals(left, right))
+            return true;
+
+        if (left is null || right is null)
+            return false;
+
+        return left.Equals(right);
+    }
+
+    public static bool operator !=(Person? left, Person? right)
+    {
+        return !(left == right);
+    }
+
+    public virtual object DeepCopy()
+    {
+        return new Person
+        {
+            FirstName = FirstName,
+            LastName = LastName,
+            BirthDate = BirthDate
+        };
+    }
+
 }
 
 
