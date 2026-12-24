@@ -1,6 +1,6 @@
 using System;
 using System.ComponentModel.DataAnnotations;
-class Person
+class Person : IDateAndCopy
 {
     private string name;
     private string secondName;
