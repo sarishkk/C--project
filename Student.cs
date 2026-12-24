@@ -1,6 +1,5 @@
 using System;
 using System.Collections;
-using static System.Net.Mime.MediaTypeNames;
 public class Student : Person, IDateAndCopy
 {
     private Education education;
@@ -8,7 +7,7 @@ public class Student : Person, IDateAndCopy
     private ArrayList tests;
     private ArrayList exams;
 
-    public Student(string firstName, string lastName, DateTime birthDate, Education education, int group) : base(firstName, lastName, birthDate)
+    public Student(Person person, Education education, int group) : base(person.Name, person.SecondName, person.BirthDate)
     {
         this.education = education;
         Group = group;
@@ -24,18 +23,15 @@ public class Student : Person, IDateAndCopy
     }
     public Person Person
     {
-        get
-        {
-            return new Person(FirstName, LastName, BirthDate);
-        }
+        get => new Person(name, secondName, birthDate);
         set
         {
             if (value == null)
                 throw new ArgumentNullException(nameof(value), "Ошибка: Пустые поля");
 
-            FirstName = value.FirstName;
-            LastName = value.LastName;
-            BirthDate = value.BirthDate;
+            name = value.Name;
+            secondName = value.SecondName;
+            birthDate = value.BirthDate;
         }
     }
     public Education Education
@@ -131,19 +127,19 @@ public class Student : Person, IDateAndCopy
     }
     public override string ToShortString()
     {
-        return $"Студент: {base.ToString()}, Форма обучения: {education}, " +
+        return $"Студент: {base.ToShortString()}, Форма обучения: {education}, " +
                $"Группа: {group}, Средний балл: {Average:F2}";
     }
     public override object DeepCopy()
     {
-        var copy = new Student(FirstName, LastName, BirthDate, education, group);
+        var copy = new Student(this, education, group);
 
         if (tests != null)
         {
             foreach (object item in tests)
             {
                 if (item is Test t)
-                    copy.tests.Add(t.DeepCopy());
+                    copy.tests.Add(t.DeepCopy()); 
             }
         }
 
@@ -152,7 +148,7 @@ public class Student : Person, IDateAndCopy
             foreach (object item in exams)
             {
                 if (item is Exam e)
-                    copy.exams.Add(e.DeepCopy());
+                    copy.exams.Add(e.DeepCopy()); 
             }
         }
 
