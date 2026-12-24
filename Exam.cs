@@ -1,5 +1,5 @@
 using System;
-class Exam
+class Exam : IDateAndCopy
 {
     public string name {  get; set; }
     public int mark { get; set;  }
