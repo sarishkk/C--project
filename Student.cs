@@ -1,10 +1,11 @@
 using System;
-public class Student
+public class Student : Person, IDateAndCopy
 {
     private Person person;
     private Education education;
-    private int group;
-    private Exam[] info;
+    private ArrayList tests;
+    private ArrayList exams;
+
     public Student(Person person, Education education, int group, Exam[] info)
     {
         this.person = person;
