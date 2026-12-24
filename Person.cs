@@ -2,9 +2,9 @@ using System;
 using System.ComponentModel.DataAnnotations;
 class Person : IDateAndCopy
 {
-    private string name;
-    private string secondName;
-    private DateTime birthDate;
+    protected string name;
+    protected string secondName;
+    protected DateTime birthDate;
 
     public Person(string name, string secondName, DateTime birthDate)
     {
@@ -76,17 +76,25 @@ class Person : IDateAndCopy
         return $"Имя: {name}, Фамилия: {secondName}";
     }
 
+    public DateTime Date
+    {
+        get => birthDate;
+        set => BirthDate = value;
+    }
+
+
     public override int GetHashCode()
     {
-        return HashCode.Combine(FirstName, LastName);
+        return HashCode.Combine(name, secondName, birthDate);
     }
 
     public override bool Equals(object obj)
     {
-        if (obj is null || obg.GetType() != GetType())
+        if (obj is null || obj.GetType() != GetType())
             return false;
+
         Person p = (Person)obj;
-        return name == p.name && secondName == p.secondName;
+        return name == p.name && secondName == p.secondName && birthDate == p.birthDate;
     }
 
     public static bool operator ==(Person? left, Person? right)
@@ -107,14 +115,8 @@ class Person : IDateAndCopy
 
     public virtual object DeepCopy()
     {
-        return new Person
-        {
-            FirstName = FirstName,
-            LastName = LastName,
-            BirthDate = BirthDate
-        };
+        return new Person(name, secondName, birthDate);
+
     }
-
 }
-
 
